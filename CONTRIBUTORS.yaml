@@ -1,5 +1,12 @@
 description: This is a compilation list of all CONTRIBUTORS across different objects (data models) alphabetically ordered. All fields are non mandatory
 contributors:
+- name: Rubén
+  surname: Cejudo Mateos
+  mail: rubencejudomateos@gmail.com
+  organization: Ventana Verde
+  project: Zonas Verdes
+  comments: 
+  year: 2026
 - name: Dmitrii
   surname: Demin
   mail: mail@demin.co

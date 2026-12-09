@@ -1,0 +1,120 @@
+{
+  "id": "urn:ngsi-ld:UrbanTree:madrid-mint-4521",
+  "type": "UrbanTree",
+  "name": {
+    "type": "Property",
+    "value": "Platanus x hispanica - Calle Mayor 15"
+  },
+  "description": {
+    "type": "Property",
+    "value": "Mature London plane tree located in a street tree pit on Calle Mayor, Madrid"
+  },
+  "location": {
+    "type": "GeoProperty",
+    "value": {
+      "type": "Point",
+      "coordinates": [
+        -3.707398,
+        40.415363
+      ]
+    }
+  },
+  "address": {
+    "type": "Property",
+    "value": {
+      "streetAddress": "Calle Mayor, 15",
+      "addressLocality": "Madrid",
+      "addressRegion": "Comunidad de Madrid",
+      "postalCode": "28013",
+      "addressCountry": "ES"
+    }
+  },
+  "areaServed": {
+    "type": "Property",
+    "value": "Centro"
+  },
+  "dataProvider": {
+    "type": "Property",
+    "value": "ventanaverde.app"
+  },
+  "source": {
+    "type": "Property",
+    "value": "https://ventanaverde.app"
+  },
+  "inventoryId": {
+    "type": "Property",
+    "value": "MINT-4521"
+  },
+  "botanicalSpecies": {
+    "type": "Property",
+    "value": "Platanus x hispanica"
+  },
+  "commonName": {
+    "type": "Property",
+    "value": "London plane"
+  },
+  "specimenType": {
+    "type": "Property",
+    "value": "tree"
+  },
+  "relativeAge": {
+    "type": "Property",
+    "value": "mature"
+  },
+  "estimatedAge": {
+    "type": "Property",
+    "value": 65,
+    "unitCode": "ANN"
+  },
+  "height": {
+    "type": "Property",
+    "value": 20.0,
+    "unitCode": "MTR"
+  },
+  "trunkDiameter": {
+    "type": "Property",
+    "value": 90.0,
+    "unitCode": "CMT"
+  },
+  "trunkPerimeter": {
+    "type": "Property",
+    "value": 282.7,
+    "unitCode": "CMT"
+  },
+  "crownDiameter": {
+    "type": "Property",
+    "value": 12.5,
+    "unitCode": "MTR"
+  },
+  "siteType": {
+    "type": "Property",
+    "value": "streetTreePit"
+  },
+  "hasIrrigation": {
+    "type": "Property",
+    "value": true
+  },
+  "dateLastWatering": {
+    "type": "Property",
+    "value": {
+      "@type": "DateTime",
+      "@value": "2026-09-20T06:00:00Z"
+    }
+  },
+  "isSingular": {
+    "type": "Property",
+    "value": false
+  },
+  "refGarden": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Garden:madrid-centro-001"
+  },
+  "locatedInFlowerBed": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:FlowerBed:madrid-mayor-pit-15"
+  },
+  "@context": [
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld",
+    "https://raw.githubusercontent.com/smart-data-models/dataModel.ParksAndGardens/master/context.jsonld"
+  ]
+}

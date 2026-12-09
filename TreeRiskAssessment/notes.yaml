@@ -1,0 +1,9 @@
+notesHeader: This data model supports the public Madrid MIRAR protocol (Modelo de
+  Evaluacion y Gestion Integral de Riesgo del Arbolado Urbano de Madrid) as well as
+  equivalent visual tree risk assessment methodologies such as VTA, TRAQ, and QTRA.
+notesMiddle: ''
+notesFooter: ''
+notesReadme: Each TreeRiskAssessment entity represents a discrete inspection event
+  linked to an UrbanTree entity via the assessesTree relationship, enabling time-series
+  tracking in NGSI-LD brokers and interoperability with municipal asset management
+  platforms.

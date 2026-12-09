@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schemaVersion": "0.0.1",
+  "$id": "https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/schema.json",
+  "title": "Smart Data Models - Parks and Gardens / Urban Tree",
+  "description": "An individual urban tree specimen inventoried in a street, park, or green area, including its botanical identification, dendrometric dimensions, site conditions, and irrigation status.",
+  "modelTags": "",
+  "derivedFrom": "",
+  "license": "https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/LICENSE.md",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://smart-data-models.github.io/data-models/common-schema.json#/definitions/GSMA-Commons"
+    },
+    {
+      "$ref": "https://smart-data-models.github.io/data-models/common-schema.json#/definitions/Location-Commons"
+    },
+    {
+      "$ref": "https://smart-data-models.github.io/data-models/common-schema.json#/definitions/PhysicalObject-Commons"
+    },
+    {
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "UrbanTree"
+          ],
+          "description": "Property. NGSI Entity type. It has to be UrbanTree"
+        },
+        "inventoryId": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Official municipal inventory identifier of the urban tree specimen"
+        },
+        "botanicalSpecies": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Scientific botanical name of the tree species"
+        },
+        "commonName": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Vernacular or common name of the tree species"
+        },
+        "specimenType": {
+          "type": "string",
+          "enum": [
+            "tree",
+            "palm",
+            "shrub"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'tree, palm, shrub'. General botanical growth form of the inventoried specimen"
+        },
+        "relativeAge": {
+          "type": "string",
+          "enum": [
+            "newlyPlanted",
+            "young",
+            "mature",
+            "old",
+            "decrepit"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'newlyPlanted, young, mature, old, decrepit'. Relative developmental or ontogenic age class of the tree"
+        },
+        "estimatedAge": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Property. Model:'https://schema.org/Number'. Units:'year (ANN)'. Estimated chronological age of the tree specimen"
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Property. Model:'https://schema.org/height'. Units:'metre (MTR)'. Total height of the tree from ground level to the top of the crown"
+        },
+        "trunkDiameter": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Property. Model:'https://schema.org/Number'. Units:'centimetre (CMT)'. Trunk diameter measured at breast height (1.30 m above ground)"
+        },
+        "trunkPerimeter": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Property. Model:'https://schema.org/Number'. Units:'centimetre (CMT)'. Trunk circumference measured at breast height (1.30 m above ground)"
+        },
+        "crownDiameter": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Property. Model:'https://schema.org/Number'. Units:'metre (MTR)'. Average horizontal diameter of the tree crown projection"
+        },
+        "siteType": {
+          "type": "string",
+          "enum": [
+            "streetTreePit",
+            "parkTreePit",
+            "unpavedStreet",
+            "unpavedPark",
+            "streetBed",
+            "parkBed",
+            "other"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'streetTreePit, parkTreePit, unpavedStreet, unpavedPark, streetBed, parkBed, other'. Type of urban planting site and green area surrounding the tree"
+        },
+        "hasIrrigation": {
+          "type": "boolean",
+          "description": "Property. Model:'https://schema.org/Boolean'. Indicates whether the tree site has an installed irrigation system"
+        },
+        "dateLastWatering": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Property. Model:'https://schema.org/DateTime'. Timestamp corresponding to the last watering operation performed on the tree"
+        },
+        "isSingular": {
+          "type": "boolean",
+          "description": "Property. Model:'https://schema.org/Boolean'. Indicates whether the tree is officially catalogued as a heritage or singular specimen"
+        },
+        "refGarden": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[\\w\\-\\.\\{\\}\\$\\+\\*\\[\\]`|~^@!,:\\\\]+$",
+              "description": "Property. Identifier format of any NGSI entity"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "description": "Property. Identifier format of any NGSI entity"
+            }
+          ],
+          "description": "Relationship. Reference to the Garden entity where this urban tree is located"
+        },
+        "locatedInFlowerBed": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[\\w\\-\\.\\{\\}\\$\\+\\*\\[\\]`|~^@!,:\\\\]+$",
+              "description": "Property. Identifier format of any NGSI entity"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "description": "Property. Identifier format of any NGSI entity"
+            }
+          ],
+          "description": "Relationship. Reference to the FlowerBed or urbanTreeSpot entity where this tree is planted"
+        }
+      }
+    }
+  ],
+  "required": [
+    "id",
+    "type"
+  ]
+}

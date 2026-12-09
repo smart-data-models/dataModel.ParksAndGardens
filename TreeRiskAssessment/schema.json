@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schemaVersion": "0.0.1",
+  "$id": "https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/schema.json",
+  "title": "Smart Data Models - Parks and Gardens / Tree Risk Assessment",
+  "description": "A visual and technical risk assessment of an urban tree specimen (such as the Madrid MIRAR protocol), recording prevalent red flags, ordinary risk factors, target exposure, residual wall ratio (t/R), attention level, and adopted operational decision.",
+  "modelTags": "",
+  "derivedFrom": "",
+  "license": "https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/LICENSE.md",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://smart-data-models.github.io/data-models/common-schema.json#/definitions/GSMA-Commons"
+    },
+    {
+      "$ref": "https://smart-data-models.github.io/data-models/common-schema.json#/definitions/Location-Commons"
+    },
+    {
+      "$ref": "https://smart-data-models.github.io/data-models/common-schema.json#/definitions/PhysicalObject-Commons"
+    },
+    {
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "TreeRiskAssessment"
+          ],
+          "description": "Property. NGSI Entity type. It has to be TreeRiskAssessment"
+        },
+        "dateObserved": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Property. Model:'https://schema.org/DateTime'. Date and time when the tree risk assessment was conducted in ISO 8601 UTC format"
+        },
+        "assessmentMethodology": {
+          "type": "string",
+          "enum": [
+            "MIRAR",
+            "VTA",
+            "TRAQ",
+            "QTRA",
+            "other"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'MIRAR, VTA, TRAQ, QTRA, other'. Risk assessment protocol or methodology applied during the inspection"
+        },
+        "operationalScenario": {
+          "type": "string",
+          "enum": [
+            "ordinary",
+            "preEvent",
+            "postEvent",
+            "incident"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'ordinary, preEvent, postEvent, incident'. Operational context triggering the inspection such as routine schedule or severe weather alert"
+        },
+        "externalAssessmentId": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Unique evaluation identifier assigned by the originating field application"
+        },
+        "internalAssessmentId": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Evaluation identifier assigned by the municipal asset management system upon registration"
+        },
+        "inspectorName": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Name or identifier of the qualified arborist or technician performing the assessment"
+        },
+        "redFlags": {
+          "type": "object",
+          "properties": {
+            "codominantIncludedBarkLoad": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Codominant stems with included bark subjected to significant load"
+            },
+            "activeDetachment": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Branch or leader actively detaching, hanging, or in the process of failure"
+            },
+            "rootPlateHeaving": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Visible lifting, tilting, or soil cracking around the root plate"
+            },
+            "activeCrack": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Open or dynamic crack in the trunk or primary scaffold attachment"
+            },
+            "deadBranchOver20cm": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Deadwood branch in the crown with diameter greater than 20 cm"
+            },
+            "weakBranchAngleOver25cm": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Defective branch union or angle on limbs with diameter greater than 25 cm"
+            },
+            "abnormalSwellingOrTumor": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Abnormal swelling, gall, or tumor indicating potential structural weakness"
+            },
+            "fungiOrCanker": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Presence of wood-decay fungal fruiting bodies or structural cankers"
+            },
+            "sectionLossOver30Pct": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Cavity, decay, or loss of sound wood exceeding 30 percent of the cross-section"
+            }
+          },
+          "description": "Property. Model:'https://schema.org/StructuredValue'. Prevalent critical structural defects whose presence directly triggers the highest attention level"
+        },
+        "hasRedFlag": {
+          "type": "boolean",
+          "description": "Property. Model:'https://schema.org/Boolean'. Indicates whether at least one prevalent red flag was detected during the assessment"
+        },
+        "redFlagCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9,
+          "description": "Property. Model:'https://schema.org/Integer'. Units:'one (C62)'. Total number of active prevalent red flags detected in the inspection"
+        },
+        "fungiOrCankerType": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Identified fungal species or canker classification relevant to structural decay weighting"
+        },
+        "residualWallRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Property. Model:'https://schema.org/Number'. Units:'one (C62)'. Ratio of sound residual wall thickness (t) to trunk radius (R) in hollow or decayed cross-sections"
+        },
+        "ordinaryFactors": {
+          "type": "object",
+          "properties": {
+            "failureHistory": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. History of previous structural failures in the tree or alignment"
+            },
+            "defectivePruning": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Past structural pruning defects such as topping or flush cuts"
+            },
+            "inactiveDeepCracks": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Deep longitudinal cracks without signs of active movement"
+            },
+            "deadOrDefectiveBranchOver15cm": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Dead or structurally defective branch with diameter greater than 15 cm"
+            },
+            "cutRootsOrRecentWorks": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Severed roots or recent excavation and civil works in the root zone"
+            },
+            "newOrEvolvingLean": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Recent or progressively increasing lean of the trunk"
+            },
+            "crownDeclineOver30Pct": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Crown dieback or vitality decline affecting more than 30 percent of the canopy"
+            },
+            "siteOrAirspaceChange": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Recent alteration of the surrounding soil, site conditions, or crown airspace"
+            },
+            "etiolation": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Excessive stem slenderness or etiolation due to light competition"
+            },
+            "excessiveEndWeight": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Overextended limbs with excessive weight concentrated at the outer crown"
+            },
+            "buriedRootCollar": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Root flare buried beneath excess soil or paving"
+            },
+            "windExposure": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. High exposure to prevailing or funnelled winds"
+            },
+            "multiStemUnion": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Multi-stem trunk union with potential structural weakness"
+            },
+            "saturatedSoil": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Waterlogged soil or recent heavy rainfall reducing root anchorage"
+            },
+            "shallowSoil": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Restricted rooting depth due to shallow soil profile"
+            },
+            "poorBranchAngles": {
+              "type": "boolean",
+              "description": "Property. Model:'https://schema.org/Boolean'. Acute or structurally weak branch attachment angles"
+            }
+          },
+          "description": "Property. Model:'https://schema.org/StructuredValue'. Non-prevalent biomechanical, physiological, and site risk factors scored in the ordinary algorithm"
+        },
+        "ordinaryFactorCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16,
+          "description": "Property. Model:'https://schema.org/Integer'. Units:'one (C62)'. Total number of ordinary risk factors present in the assessment"
+        },
+        "targetExclusionPossible": {
+          "type": "boolean",
+          "description": "Property. Model:'https://schema.org/Boolean'. Indicates whether people and property can be excluded from the target zone by cordoning or closure"
+        },
+        "targetOccupancy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "rare",
+            "occasional",
+            "frequent",
+            "constant"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'none, rare, occasional, frequent, constant'. Peak hourly occupancy level of the target zone beneath or around the tree"
+        },
+        "windExposureLevel": {
+          "type": "string",
+          "enum": [
+            "protected",
+            "partiallyProtected",
+            "exposed"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'protected, partiallyProtected, exposed'. Qualitative degree of wind exposure of the tree based on surrounding shelter"
+        },
+        "riskScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24,
+          "description": "Property. Model:'https://schema.org/Integer'. Units:'one (C62)'. Total numerical score computed by the risk assessment algorithm from ordinary factors, species, age, and fungi weights"
+        },
+        "attentionLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Property. Model:'https://schema.org/Integer'. Units:'one (C62)'. Resulting technical attention level from 1 (ordinary) to 4 (advanced evaluation required)"
+        },
+        "operationalDecision": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Operational measure or management decision adopted by the technician after the assessment"
+        },
+        "technicalJustification": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Technical reasoning supporting the attention level and adopted operational decision"
+        },
+        "traceability": {
+          "type": "string",
+          "description": "Property. Model:'https://schema.org/Text'. Traceability notes linking follow-up actions, photographic records, or municipal tickets"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "aiDraft",
+            "fieldReviewed",
+            "approved",
+            "synced",
+            "rejected"
+          ],
+          "description": "Property. Model:'https://schema.org/Text'. Enum:'aiDraft, fieldReviewed, approved, synced, rejected'. Workflow approval and synchronization status of the assessment record"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": [
+                  "general",
+                  "target",
+                  "crown",
+                  "trunk",
+                  "base",
+                  "defect",
+                  "instrumental",
+                  "other"
+                ],
+                "description": "Property. Model:'https://schema.org/Text'. Enum:'general, target, crown, trunk, base, defect, instrumental, other'. Category of the attached image or document"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Property. Model:'https://schema.org/URL'. URI where the photograph or document can be accessed"
+              },
+              "description": {
+                "type": "string",
+                "description": "Property. Model:'https://schema.org/Text'. Short technical caption describing the observed sign or context"
+              }
+            },
+            "description": "Property. Model:'https://schema.org/StructuredValue'. Photographic or documentary evidence item attached to the assessment"
+          },
+          "description": "Property. List of technical photographs and supporting documents associated with the assessment"
+        },
+        "assessesTree": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[\\w\\-\\.\\{\\}\\$\\+\\*\\[\\]`|~^@!,:\\\\]+$",
+              "description": "Property. Identifier format of any NGSI entity"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "description": "Property. Identifier format of any NGSI entity"
+            }
+          ],
+          "description": "Relationship. Reference to the UrbanTree entity evaluated by this risk assessment"
+        },
+        "refWeatherObserved": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[\\w\\-\\.\\{\\}\\$\\+\\*\\[\\]`|~^@!,:\\\\]+$",
+              "description": "Property. Identifier format of any NGSI entity"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "description": "Property. Identifier format of any NGSI entity"
+            }
+          ],
+          "description": "Relationship. Reference to the WeatherObserved entity capturing meteorological conditions during or prior to the inspection"
+        }
+      }
+    }
+  ],
+  "required": [
+    "id",
+    "type",
+    "dateObserved"
+  ]
+}

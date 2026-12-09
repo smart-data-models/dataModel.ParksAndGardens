@@ -1,0 +1,138 @@
+{
+  "id": "urn:ngsi-ld:UrbanTree:madrid-mint-4521",
+  "type": "UrbanTree",
+  "name": {
+    "type": "Text",
+    "value": "Platanus x hispanica - Calle Mayor 15"
+  },
+  "description": {
+    "type": "Text",
+    "value": "Mature London plane tree located in a street tree pit on Calle Mayor, Madrid"
+  },
+  "location": {
+    "type": "geo:json",
+    "value": {
+      "type": "Point",
+      "coordinates": [
+        -3.707398,
+        40.415363
+      ]
+    }
+  },
+  "address": {
+    "type": "StructuredValue",
+    "value": {
+      "streetAddress": "Calle Mayor, 15",
+      "addressLocality": "Madrid",
+      "addressRegion": "Comunidad de Madrid",
+      "postalCode": "28013",
+      "addressCountry": "ES"
+    }
+  },
+  "areaServed": {
+    "type": "Text",
+    "value": "Centro"
+  },
+  "dataProvider": {
+    "type": "Text",
+    "value": "ventanaverde.app"
+  },
+  "source": {
+    "type": "Text",
+    "value": "https://ventanaverde.app"
+  },
+  "inventoryId": {
+    "type": "Text",
+    "value": "MINT-4521"
+  },
+  "botanicalSpecies": {
+    "type": "Text",
+    "value": "Platanus x hispanica"
+  },
+  "commonName": {
+    "type": "Text",
+    "value": "London plane"
+  },
+  "specimenType": {
+    "type": "Text",
+    "value": "tree"
+  },
+  "relativeAge": {
+    "type": "Text",
+    "value": "mature"
+  },
+  "estimatedAge": {
+    "type": "Number",
+    "value": 65,
+    "metadata": {
+      "unitCode": {
+        "type": "Text",
+        "value": "ANN"
+      }
+    }
+  },
+  "height": {
+    "type": "Number",
+    "value": 20.0,
+    "metadata": {
+      "unitCode": {
+        "type": "Text",
+        "value": "MTR"
+      }
+    }
+  },
+  "trunkDiameter": {
+    "type": "Number",
+    "value": 90.0,
+    "metadata": {
+      "unitCode": {
+        "type": "Text",
+        "value": "CMT"
+      }
+    }
+  },
+  "trunkPerimeter": {
+    "type": "Number",
+    "value": 282.7,
+    "metadata": {
+      "unitCode": {
+        "type": "Text",
+        "value": "CMT"
+      }
+    }
+  },
+  "crownDiameter": {
+    "type": "Number",
+    "value": 12.5,
+    "metadata": {
+      "unitCode": {
+        "type": "Text",
+        "value": "MTR"
+      }
+    }
+  },
+  "siteType": {
+    "type": "Text",
+    "value": "streetTreePit"
+  },
+  "hasIrrigation": {
+    "type": "Boolean",
+    "value": true
+  },
+  "dateLastWatering": {
+    "type": "DateTime",
+    "value": "2026-09-20T06:00:00Z"
+  },
+  "isSingular": {
+    "type": "Boolean",
+    "value": false
+  },
+  "refGarden": {
+    "type": "Text",
+    "value": "urn:ngsi-ld:Garden:madrid-centro-001"
+  },
+  "locatedInFlowerBed": {
+    "type": "Text",
+    "value": "urn:ngsi-ld:FlowerBed:madrid-mayor-pit-15"
+  }
+}

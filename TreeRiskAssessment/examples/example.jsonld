@@ -1,0 +1,82 @@
+{
+  "id": "urn:ngsi-ld:TreeRiskAssessment:madrid-mirar-4521-20260923",
+  "type": "TreeRiskAssessment",
+  "name": "MIRAR Assessment - MINT-4521 (2026-09-23)",
+  "description": "Ordinary visual risk assessment under the Madrid MIRAR protocol following minor branch drop",
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      -3.707398,
+      40.415363
+    ]
+  },
+  "areaServed": "Centro",
+  "dataProvider": "ventanaverde.app",
+  "source": "https://ventanaverde.app",
+  "dateObserved": "2026-09-23T10:15:00Z",
+  "assessmentMethodology": "MIRAR",
+  "operationalScenario": "ordinary",
+  "externalAssessmentId": "VSM-4521-20260923",
+  "internalAssessmentId": "MINT-EV-982314",
+  "inspectorName": "Arborist Inspector 04",
+  "redFlags": {
+    "codominantIncludedBarkLoad": false,
+    "activeDetachment": false,
+    "rootPlateHeaving": false,
+    "activeCrack": false,
+    "deadBranchOver20cm": false,
+    "weakBranchAngleOver25cm": false,
+    "abnormalSwellingOrTumor": false,
+    "fungiOrCanker": true,
+    "sectionLossOver30Pct": true
+  },
+  "hasRedFlag": true,
+  "redFlagCount": 2,
+  "fungiOrCankerType": "Ganoderma spp.",
+  "residualWallRatio": 0.3,
+  "ordinaryFactors": {
+    "failureHistory": true,
+    "defectivePruning": true,
+    "inactiveDeepCracks": false,
+    "deadOrDefectiveBranchOver15cm": false,
+    "cutRootsOrRecentWorks": true,
+    "newOrEvolvingLean": false,
+    "crownDeclineOver30Pct": false,
+    "siteOrAirspaceChange": true,
+    "etiolation": false,
+    "excessiveEndWeight": false,
+    "buriedRootCollar": false,
+    "windExposure": false,
+    "multiStemUnion": false,
+    "saturatedSoil": false,
+    "shallowSoil": false,
+    "poorBranchAngles": true
+  },
+  "ordinaryFactorCount": 5,
+  "targetExclusionPossible": false,
+  "targetOccupancy": "frequent",
+  "windExposureLevel": "partiallyProtected",
+  "riskScore": 10,
+  "attentionLevel": 4,
+  "operationalDecision": "Advanced evaluation (sonic tomography and resistograph) and 25% crown reduction",
+  "technicalJustification": "Basal cavity with Ganoderma spp. fruiting bodies and estimated section loss above 30 percent (t/R <= 0.30) triggers Level 4 advanced evaluation.",
+  "traceability": "Follow-up tomography scheduled and photographic dossier uploaded to municipal system",
+  "status": "approved",
+  "attachments": [
+    {
+      "category": "base",
+      "url": "https://ventanaverde.app/media/assessments/4521/base-ganoderma.jpg",
+      "description": "Basal cavity with Ganoderma spp. fruiting bodies at 50 cm height"
+    },
+    {
+      "category": "general",
+      "url": "https://ventanaverde.app/media/assessments/4521/general-view.jpg",
+      "description": "Full specimen view and pedestrian target zone on Calle Mayor"
+    }
+  ],
+  "assessesTree": "urn:ngsi-ld:UrbanTree:madrid-mint-4521",
+  "refWeatherObserved": "urn:ngsi-ld:WeatherObserved:madrid-vaguada-s2120",
+  "@context": [
+    "https://raw.githubusercontent.com/smart-data-models/dataModel.ParksAndGardens/master/context.jsonld"
+  ]
+}

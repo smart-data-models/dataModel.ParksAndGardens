@@ -1,0 +1,42 @@
+{
+  "id": "urn:ngsi-ld:UrbanTree:madrid-mint-4521",
+  "type": "UrbanTree",
+  "name": "Platanus x hispanica - Calle Mayor 15",
+  "description": "Mature London plane tree located in a street tree pit on Calle Mayor, Madrid",
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      -3.707398,
+      40.415363
+    ]
+  },
+  "address": {
+    "streetAddress": "Calle Mayor, 15",
+    "addressLocality": "Madrid",
+    "addressRegion": "Comunidad de Madrid",
+    "postalCode": "28013",
+    "addressCountry": "ES"
+  },
+  "areaServed": "Centro",
+  "dataProvider": "ventanaverde.app",
+  "source": "https://ventanaverde.app",
+  "inventoryId": "MINT-4521",
+  "botanicalSpecies": "Platanus x hispanica",
+  "commonName": "London plane",
+  "specimenType": "tree",
+  "relativeAge": "mature",
+  "estimatedAge": 65,
+  "height": 20.0,
+  "trunkDiameter": 90.0,
+  "trunkPerimeter": 282.7,
+  "crownDiameter": 12.5,
+  "siteType": "streetTreePit",
+  "hasIrrigation": true,
+  "dateLastWatering": "2026-09-20T06:00:00Z",
+  "isSingular": false,
+  "refGarden": "urn:ngsi-ld:Garden:madrid-centro-001",
+  "locatedInFlowerBed": "urn:ngsi-ld:FlowerBed:madrid-mayor-pit-15",
+  "@context": [
+    "https://raw.githubusercontent.com/smart-data-models/dataModel.ParksAndGardens/master/context.jsonld"
+  ]
+}

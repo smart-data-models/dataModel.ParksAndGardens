@@ -1,0 +1,7 @@
+notesHeader: This data model represents an individual urban tree specimen in municipal
+  green-infrastructure inventories and links to Garden and FlowerBed entities within
+  dataModel.ParksAndGardens.
+notesMiddle: ''
+notesFooter: ''
+notesReadme: Designed to support urban forestry inventories and serve as the asset
+  target for TreeRiskAssessment entities (including Madrid MIRAR, VTA, and TRAQ).
