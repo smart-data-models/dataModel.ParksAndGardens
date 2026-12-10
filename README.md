@@ -10,10 +10,14 @@ The following entity types are available:
 
 - [GreenspaceRecord](https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/GreenspaceRecord/README.md). This entity contains a harmonised description of the conditions recorded on a particular area or point inside a greenspace (flower bed, garden, etc.).
 
+- [TreeRiskAssessment](https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/TreeRiskAssessment/README.md). A visual and technical risk assessment of an urban tree specimen (such as the Madrid MIRAR protocol), recording prevalent red flags, ordinary risk factors, target exposure, residual wall ratio (t/R), attention level, and adopted operational decision.
+
+- [UrbanTree](https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/UrbanTree/README.md). An individual urban tree specimen inventoried in a street, park, or green area, including its botanical identification, dendrometric dimensions, site conditions, and irrigation status.
+
 
 
 ### Contributors
-[Link](https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/CONTRIBUTORS.yaml) to the 5 current contributors of the data models of this Subject.
+[Link](https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/CONTRIBUTORS.yaml) to the 6 current contributors of the data models of this Subject.
 
 
 ### Contribution

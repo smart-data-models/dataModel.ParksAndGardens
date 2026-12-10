@@ -1,0 +1,791 @@
+TreeRiskAssessment:
+  description: A visual and technical risk assessment of an urban tree specimen (such as the Madrid MIRAR protocol), recording prevalent red flags, ordinary risk factors, target exposure, residual wall ratio (t/R), attention level, and adopted operational decision.
+  properties:
+    address:
+      description: The mailing address
+      properties:
+        addressCountry:
+          description: The country. For example, Spain
+          type: string
+          x-ngsi:
+            model: https://schema.org/addressCountry
+            type: Property
+        addressLocality:
+          description: The locality in which the street address is, and which is in the region
+          type: string
+          x-ngsi:
+            model: https://schema.org/addressLocality
+            type: Property
+        addressRegion:
+          description: The region in which the locality is, and which is in the country
+          type: string
+          x-ngsi:
+            model: https://schema.org/addressRegion
+            type: Property
+        district:
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
+          type: string
+          x-ngsi:
+            type: Property
+        postOfficeBoxNumber:
+          description: The post office box number for PO box addresses. For example, 03578
+          type: string
+          x-ngsi:
+            model: https://schema.org/postOfficeBoxNumber
+            type: Property
+        postalCode:
+          description: The postal code. For example, 24004
+          type: string
+          x-ngsi:
+            model: https://schema.org/https://schema.org/postalCode
+            type: Property
+        streetAddress:
+          description: The street address
+          type: string
+          x-ngsi:
+            model: https://schema.org/streetAddress
+            type: Property
+        streetNr:
+          description: Number identifying a specific property on a public street
+          type: string
+          x-ngsi:
+            type: Property
+      type: object
+      x-ngsi:
+        model: https://schema.org/address
+        type: Property
+    alternateName:
+      description: An alternative name for this item
+      type: string
+      x-ngsi:
+        type: Property
+    annotations:
+      description: Annotations about the item
+      items:
+        description: Eventy element in the annotations
+        type: string
+        x-ngsi:
+          type: Property
+      type: array
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    areaServed:
+      description: The geographic area where a service or offered item is provided
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    assessesTree:
+      anyOf:
+        - description: Identifier format of any NGSI entity
+          maxLength: 256
+          minLength: 1
+          pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+          type: string
+          x-ngsi:
+            type: Property
+        - description: Identifier format of any NGSI entity
+          format: uri
+          type: string
+          x-ngsi:
+            type: Property
+      description: Reference to the UrbanTree entity evaluated by this risk assessment
+      x-ngsi:
+        type: Relationship
+    assessmentMethodology:
+      description: Enum:'MIRAR, VTA, TRAQ, QTRA, other'. Risk assessment protocol or methodology applied during the inspection
+      enum:
+        - MIRAR
+        - VTA
+        - TRAQ
+        - QTRA
+        - other
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    attachments:
+      description: List of technical photographs and supporting documents associated with the assessment
+      items:
+        description: Photographic or documentary evidence item attached to the assessment
+        properties:
+          category:
+            description: Enum:'general, target, crown, trunk, base, defect, instrumental, other'. Category of the attached image or document
+            enum:
+              - general
+              - target
+              - crown
+              - trunk
+              - base
+              - defect
+              - instrumental
+              - other
+            type: string
+            x-ngsi:
+              model: https://schema.org/Text
+              type: Property
+          description:
+            description: Short technical caption describing the observed sign or context
+            type: string
+            x-ngsi:
+              model: https://schema.org/Text
+              type: Property
+          url:
+            description: URI where the photograph or document can be accessed
+            format: uri
+            type: string
+            x-ngsi:
+              model: https://schema.org/URL
+              type: Property
+        type: object
+        x-ngsi:
+          model: https://schema.org/StructuredValue
+          type: Property
+      type: array
+      x-ngsi:
+        type: Property
+    attentionLevel:
+      description: Resulting technical attention level from 1 (ordinary) to 4 (advanced evaluation required)
+      maximum: 4
+      minimum: 1
+      type: number
+      x-ngsi:
+        model: https://schema.org/Integer
+        type: Property
+        units: one (C62)
+    color:
+      description: The color of the product
+      type: string
+      x-ngsi:
+        model: https://schema.org/color
+        type: Property
+    dataProvider:
+      description: A sequence of characters identifying the provider of the harmonised data entity
+      type: string
+      x-ngsi:
+        type: Property
+    dateCreated:
+      description: Entity creation timestamp. This will usually be allocated by the storage platform
+      format: date-time
+      type: string
+      x-ngsi:
+        type: Property
+    dateModified:
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform
+      format: date-time
+      type: string
+      x-ngsi:
+        type: Property
+    dateObserved:
+      description: Date and time when the tree risk assessment was conducted in ISO 8601 UTC format
+      format: date-time
+      type: string
+      x-ngsi:
+        model: https://schema.org/DateTime
+        type: Property
+    description:
+      description: A description of this item
+      type: string
+      x-ngsi:
+        type: Property
+    externalAssessmentId:
+      description: Unique evaluation identifier assigned by the originating field application
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    fungiOrCankerType:
+      description: Identified fungal species or canker classification relevant to structural decay weighting
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    hasRedFlag:
+      description: Indicates whether at least one prevalent red flag was detected during the assessment
+      type: boolean
+      x-ngsi:
+        model: https://schema.org/Boolean
+        type: Property
+    id:
+      anyOf:
+        - description: Identifier format of any NGSI entity
+          maxLength: 256
+          minLength: 1
+          pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+          type: string
+          x-ngsi:
+            type: Property
+        - description: Identifier format of any NGSI entity
+          format: uri
+          type: string
+          x-ngsi:
+            type: Property
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Relationship
+    image:
+      description: An image of the item
+      format: uri
+      type: string
+      x-ngsi:
+        model: https://schema.org/URL
+        type: Property
+    inspectorName:
+      description: Name or identifier of the qualified arborist or technician performing the assessment
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    internalAssessmentId:
+      description: Evaluation identifier assigned by the municipal asset management system upon registration
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    location:
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
+      oneOf:
+        - description: Geojson reference to the item. Point
+          properties:
+            bbox:
+              description: BBox of the  Point
+              items:
+                type: number
+              minItems: 4
+              type: array
+              x-ngsi:
+                type: Property
+            coordinates:
+              description: Coordinates of the Point
+              items:
+                type: number
+              minItems: 2
+              type: array
+              x-ngsi:
+                type: Property
+            type:
+              enum:
+                - Point
+              type: string
+          required:
+            - type
+            - coordinates
+          title: GeoJSON Point
+          type: object
+          x-ngsi:
+            type: GeoProperty
+        - description: Geojson reference to the item. LineString
+          properties:
+            bbox:
+              description: BBox coordinates of the LineString
+              items:
+                type: number
+              minItems: 4
+              type: array
+              x-ngsi:
+                type: Property
+            coordinates:
+              description: Coordinates of the LineString
+              items:
+                items:
+                  type: number
+                minItems: 2
+                type: array
+              minItems: 2
+              type: array
+              x-ngsi:
+                type: Property
+            type:
+              enum:
+                - LineString
+              type: string
+          required:
+            - type
+            - coordinates
+          title: GeoJSON LineString
+          type: object
+          x-ngsi:
+            type: GeoProperty
+        - description: Geojson reference to the item. Polygon
+          properties:
+            bbox:
+              description: BBox coordinates of the Polygon
+              items:
+                type: number
+              minItems: 4
+              type: array
+              x-ngsi:
+                type: Property
+            coordinates:
+              description: Coordinates of the Polygon
+              items:
+                items:
+                  items:
+                    type: number
+                  minItems: 2
+                  type: array
+                minItems: 4
+                type: array
+              type: array
+              x-ngsi:
+                type: Property
+            type:
+              enum:
+                - Polygon
+              type: string
+          required:
+            - type
+            - coordinates
+          title: GeoJSON Polygon
+          type: object
+          x-ngsi:
+            type: GeoProperty
+        - description: Geojson reference to the item. MultiPoint
+          properties:
+            bbox:
+              description: BBox coordinates of the LineString
+              items:
+                type: number
+              minItems: 4
+              type: array
+              x-ngsi:
+                type: Property
+            coordinates:
+              description: Coordinates of the MulitPoint
+              items:
+                items:
+                  type: number
+                minItems: 2
+                type: array
+              type: array
+              x-ngsi:
+                type: Property
+            type:
+              enum:
+                - MultiPoint
+              type: string
+          required:
+            - type
+            - coordinates
+          title: GeoJSON MultiPoint
+          type: object
+          x-ngsi:
+            type: GeoProperty
+        - description: Geojson reference to the item. MultiLineString
+          properties:
+            bbox:
+              description: BBox coordinates of the LineString
+              items:
+                type: number
+              minItems: 4
+              type: array
+              x-ngsi:
+                type: Property
+            coordinates:
+              description: Coordinates of the MultiLineString
+              items:
+                items:
+                  items:
+                    type: number
+                  minItems: 2
+                  type: array
+                minItems: 2
+                type: array
+              type: array
+              x-ngsi:
+                type: Property
+            type:
+              enum:
+                - MultiLineString
+              type: string
+          required:
+            - type
+            - coordinates
+          title: GeoJSON MultiLineString
+          type: object
+          x-ngsi:
+            type: GeoProperty
+        - description: Geojson reference to the item. MultiLineString
+          properties:
+            bbox:
+              items:
+                type: number
+              minItems: 4
+              type: array
+            coordinates:
+              description: Coordinates of the MultiPolygon
+              items:
+                items:
+                  items:
+                    items:
+                      type: number
+                    minItems: 2
+                    type: array
+                  minItems: 4
+                  type: array
+                type: array
+              type: array
+              x-ngsi:
+                type: Property
+            type:
+              enum:
+                - MultiPolygon
+              type: string
+          required:
+            - type
+            - coordinates
+          title: GeoJSON MultiPolygon
+          type: object
+          x-ngsi:
+            type: GeoProperty
+      x-ngsi:
+        type: GeoProperty
+    name:
+      description: The name of this item
+      type: string
+      x-ngsi:
+        type: Property
+    operationalDecision:
+      description: Operational measure or management decision adopted by the technician after the assessment
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    operationalScenario:
+      description: Enum:'ordinary, preEvent, postEvent, incident'. Operational context triggering the inspection such as routine schedule or severe weather alert
+      enum:
+        - ordinary
+        - preEvent
+        - postEvent
+        - incident
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    ordinaryFactorCount:
+      description: Total number of ordinary risk factors present in the assessment
+      maximum: 16
+      minimum: 0
+      type: number
+      x-ngsi:
+        model: https://schema.org/Integer
+        type: Property
+        units: one (C62)
+    ordinaryFactors:
+      description: Non-prevalent biomechanical, physiological, and site risk factors scored in the ordinary algorithm
+      properties:
+        buriedRootCollar:
+          description: Root flare buried beneath excess soil or paving
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        crownDeclineOver30Pct:
+          description: Crown dieback or vitality decline affecting more than 30 percent of the canopy
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        cutRootsOrRecentWorks:
+          description: Severed roots or recent excavation and civil works in the root zone
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        deadOrDefectiveBranchOver15cm:
+          description: Dead or structurally defective branch with diameter greater than 15 cm
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        defectivePruning:
+          description: Past structural pruning defects such as topping or flush cuts
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        etiolation:
+          description: Excessive stem slenderness or etiolation due to light competition
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        excessiveEndWeight:
+          description: Overextended limbs with excessive weight concentrated at the outer crown
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        failureHistory:
+          description: History of previous structural failures in the tree or alignment
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        inactiveDeepCracks:
+          description: Deep longitudinal cracks without signs of active movement
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        multiStemUnion:
+          description: Multi-stem trunk union with potential structural weakness
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        newOrEvolvingLean:
+          description: Recent or progressively increasing lean of the trunk
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        poorBranchAngles:
+          description: Acute or structurally weak branch attachment angles
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        saturatedSoil:
+          description: Waterlogged soil or recent heavy rainfall reducing root anchorage
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        shallowSoil:
+          description: Restricted rooting depth due to shallow soil profile
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        siteOrAirspaceChange:
+          description: Recent alteration of the surrounding soil, site conditions, or crown airspace
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        windExposure:
+          description: High exposure to prevailing or funnelled winds
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+      type: object
+      x-ngsi:
+        model: https://schema.org/StructuredValue
+        type: Property
+    owner:
+      description: A List containing a JSON encoded sequence of characters referencing the unique Ids of the owner(s)
+      items:
+        anyOf:
+          - description: Identifier format of any NGSI entity
+            maxLength: 256
+            minLength: 1
+            pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+            type: string
+            x-ngsi:
+              type: Property
+          - description: Identifier format of any NGSI entity
+            format: uri
+            type: string
+            x-ngsi:
+              type: Property
+        description: Unique identifier of the entity
+        x-ngsi:
+          type: Relationship
+      type: array
+      x-ngsi:
+        type: Property
+    redFlagCount:
+      description: Total number of active prevalent red flags detected in the inspection
+      maximum: 9
+      minimum: 0
+      type: number
+      x-ngsi:
+        model: https://schema.org/Integer
+        type: Property
+        units: one (C62)
+    redFlags:
+      description: Prevalent critical structural defects whose presence directly triggers the highest attention level
+      properties:
+        abnormalSwellingOrTumor:
+          description: Abnormal swelling, gall, or tumor indicating potential structural weakness
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        activeCrack:
+          description: Open or dynamic crack in the trunk or primary scaffold attachment
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        activeDetachment:
+          description: Branch or leader actively detaching, hanging, or in the process of failure
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        codominantIncludedBarkLoad:
+          description: Codominant stems with included bark subjected to significant load
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        deadBranchOver20cm:
+          description: Deadwood branch in the crown with diameter greater than 20 cm
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        fungiOrCanker:
+          description: Presence of wood-decay fungal fruiting bodies or structural cankers
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        rootPlateHeaving:
+          description: Visible lifting, tilting, or soil cracking around the root plate
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        sectionLossOver30Pct:
+          description: Cavity, decay, or loss of sound wood exceeding 30 percent of the cross-section
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+        weakBranchAngleOver25cm:
+          description: Defective branch union or angle on limbs with diameter greater than 25 cm
+          type: boolean
+          x-ngsi:
+            model: https://schema.org/Boolean
+            type: Property
+      type: object
+      x-ngsi:
+        model: https://schema.org/StructuredValue
+        type: Property
+    refWeatherObserved:
+      anyOf:
+        - description: Identifier format of any NGSI entity
+          maxLength: 256
+          minLength: 1
+          pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+          type: string
+          x-ngsi:
+            type: Property
+        - description: Identifier format of any NGSI entity
+          format: uri
+          type: string
+          x-ngsi:
+            type: Property
+      description: Reference to the WeatherObserved entity capturing meteorological conditions during or prior to the inspection
+      x-ngsi:
+        type: Relationship
+    residualWallRatio:
+      description: Ratio of sound residual wall thickness (t) to trunk radius (R) in hollow or decayed cross-sections
+      maximum: 1
+      minimum: 0
+      type: number
+      x-ngsi:
+        model: https://schema.org/Number
+        type: Property
+        units: one (C62)
+    riskScore:
+      description: Total numerical score computed by the risk assessment algorithm from ordinary factors, species, age, and fungi weights
+      maximum: 24
+      minimum: 0
+      type: number
+      x-ngsi:
+        model: https://schema.org/Integer
+        type: Property
+        units: one (C62)
+    seeAlso:
+      description: list of uri pointing to additional resources about the item
+      oneOf:
+        - items:
+            format: uri
+            type: string
+          minItems: 1
+          type: array
+        - format: uri
+          type: string
+      x-ngsi:
+        type: Property
+    source:
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
+      type: string
+      x-ngsi:
+        type: Property
+    status:
+      description: Enum:'aiDraft, fieldReviewed, approved, synced, rejected'. Workflow approval and synchronization status of the assessment record
+      enum:
+        - aiDraft
+        - fieldReviewed
+        - approved
+        - synced
+        - rejected
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    targetExclusionPossible:
+      description: Indicates whether people and property can be excluded from the target zone by cordoning or closure
+      type: boolean
+      x-ngsi:
+        model: https://schema.org/Boolean
+        type: Property
+    targetOccupancy:
+      description: Enum:'none, rare, occasional, frequent, constant'. Peak hourly occupancy level of the target zone beneath or around the tree
+      enum:
+        - none
+        - rare
+        - occasional
+        - frequent
+        - constant
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    technicalJustification:
+      description: Technical reasoning supporting the attention level and adopted operational decision
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    traceability:
+      description: Traceability notes linking follow-up actions, photographic records, or municipal tickets
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    type:
+      description: NGSI Entity type. It has to be TreeRiskAssessment
+      enum:
+        - TreeRiskAssessment
+      type: string
+      x-ngsi:
+        type: Property
+    windExposureLevel:
+      description: Enum:'protected, partiallyProtected, exposed'. Qualitative degree of wind exposure of the tree based on surrounding shelter
+      enum:
+        - protected
+        - partiallyProtected
+        - exposed
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+  required:
+    - id
+    - type
+    - dateObserved
+  type: object
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-license-url: https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/TreeRiskAssessment/LICENSE.md
+  x-model-schema: https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/schema.json
+  x-model-tags: ''
+  x-version: 0.0.1
