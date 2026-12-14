@@ -9,7 +9,7 @@ A visual and technical risk assessment of an urban tree specimen (such as the Ma
 Each TreeRiskAssessment entity represents a discrete inspection event linked to an UrbanTree entity via the assessesTree relationship, enabling time-series tracking in NGSI-LD brokers and interoperability with municipal asset management platforms.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/TreeRiskAssessment/doc/spec.md)
 
