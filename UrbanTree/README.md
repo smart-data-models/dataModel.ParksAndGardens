@@ -9,7 +9,7 @@ An individual urban tree specimen inventoried in a street, park, or green area, 
 Designed to support urban forestry inventories and serve as the asset target for TreeRiskAssessment entities (including Madrid MIRAR, VTA, and TRAQ).
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.ParksAndGardens/blob/master/UrbanTree/doc/spec.md)
 

@@ -1,52 +1,185 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UrbanTree: 
-      $ref: "https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/model.yaml#/UrbanTree"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/swagger.yaml
 info:
-  description:  |
-    An individual urban tree specimen inventoried in a street, park, or green area, including its botanical identification, dendrometric dimensions, site conditions, and irrigation status.
   title: UrbanTree
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: An individual urban tree specimen inventoried in a street, park, or green area, including its botanical identification, dendrometric dimensions, site conditions, and irrigation status.
+  version: 0.0.1
+externalDocs:
+  description: UrbanTree data model
+  url: https://github.com/smart-data-models/dataModel.ParksAndGardens/tree/master/UrbanTree
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getUrbanTreeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - UrbanTree
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UrbanTree
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UrbanTree'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/examples/example.json"
+                  - id: urn:ngsi-ld:UrbanTree:madrid-mint-4521
+                    type: UrbanTree
+                    name: Platanus x hispanica - Calle Mayor 15
+                    description: Mature London plane tree located in a street tree pit on Calle Mayor, Madrid
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.707398
+                      - 40.415363
+                    address:
+                      streetAddress: Calle Mayor, 15
+                      addressLocality: Madrid
+                      addressRegion: Comunidad de Madrid
+                      postalCode: '28013'
+                      addressCountry: ES
+                    areaServed: Centro
+                    dataProvider: ventanaverde.app
+                    source: https://ventanaverde.app
+                    inventoryId: MINT-4521
+                    botanicalSpecies: Platanus x hispanica
+                    commonName: London plane
+                    specimenType: tree
+                    relativeAge: mature
+                    estimatedAge: 65
+                    height: 20.0
+                    trunkDiameter: 90.0
+                    trunkPerimeter: 282.7
+                    crownDiameter: 12.5
+                    siteType: streetTreePit
+                    hasIrrigation: true
+                    dateLastWatering: '2026-09-20T06:00:00Z'
+                    isSingular: false
+                    refGarden: urn:ngsi-ld:Garden:madrid-centro-001
+                    locatedInFlowerBed: urn:ngsi-ld:FlowerBed:madrid-mayor-pit-15
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ParksAndGardens/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:UrbanTree:madrid-mint-4521
+                    type: UrbanTree
+                    name:
+                      type: Property
+                      value: Platanus x hispanica - Calle Mayor 15
+                    description:
+                      type: Property
+                      value: Mature London plane tree located in a street tree pit on Calle Mayor, Madrid
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.707398
+                        - 40.415363
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Calle Mayor, 15
+                        addressLocality: Madrid
+                        addressRegion: Comunidad de Madrid
+                        postalCode: '28013'
+                        addressCountry: ES
+                    areaServed:
+                      type: Property
+                      value: Centro
+                    dataProvider:
+                      type: Property
+                      value: ventanaverde.app
+                    source:
+                      type: Property
+                      value: https://ventanaverde.app
+                    inventoryId:
+                      type: Property
+                      value: MINT-4521
+                    botanicalSpecies:
+                      type: Property
+                      value: Platanus x hispanica
+                    commonName:
+                      type: Property
+                      value: London plane
+                    specimenType:
+                      type: Property
+                      value: tree
+                    relativeAge:
+                      type: Property
+                      value: mature
+                    estimatedAge:
+                      type: Property
+                      value: 65
+                      unitCode: ANN
+                    height:
+                      type: Property
+                      value: 20.0
+                      unitCode: MTR
+                    trunkDiameter:
+                      type: Property
+                      value: 90.0
+                      unitCode: CMT
+                    trunkPerimeter:
+                      type: Property
+                      value: 282.7
+                      unitCode: CMT
+                    crownDiameter:
+                      type: Property
+                      value: 12.5
+                      unitCode: MTR
+                    siteType:
+                      type: Property
+                      value: streetTreePit
+                    hasIrrigation:
+                      type: Property
+                      value: true
+                    dateLastWatering:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2026-09-20T06:00:00Z'
+                    isSingular:
+                      type: Property
+                      value: false
+                    refGarden:
+                      type: Relationship
+                      object: urn:ngsi-ld:Garden:madrid-centro-001
+                    locatedInFlowerBed:
+                      type: Relationship
+                      object: urn:ngsi-ld:FlowerBed:madrid-mayor-pit-15
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ParksAndGardens/master/context.jsonld
+components:
+  schemas:
+    UrbanTree:
+      $ref: https://smart-data-models.github.io/dataModel.ParksAndGardens/UrbanTree/model.yaml#/UrbanTree

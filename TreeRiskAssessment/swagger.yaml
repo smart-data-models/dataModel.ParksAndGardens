@@ -1,52 +1,270 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TreeRiskAssessment: 
-      $ref: "https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/model.yaml#/TreeRiskAssessment"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/swagger.yaml
 info:
-  description:  |
-    A visual and technical risk assessment of an urban tree specimen (such as the Madrid MIRAR protocol), recording prevalent red flags, ordinary risk factors, target exposure, residual wall ratio (t/R), attention level, and adopted operational decision.
   title: TreeRiskAssessment
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: A visual and technical risk assessment of an urban tree specimen (such as the Madrid MIRAR protocol), recording prevalent red flags, ordinary risk factors, target exposure, residual wall ratio (t/R), attention level, and adopted operational decision.
+  version: 0.0.1
+externalDocs:
+  description: TreeRiskAssessment data model
+  url: https://github.com/smart-data-models/dataModel.ParksAndGardens/tree/master/TreeRiskAssessment
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getTreeRiskAssessmentEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - TreeRiskAssessment
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TreeRiskAssessment
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TreeRiskAssessment'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/examples/example.json"
+                  - id: urn:ngsi-ld:TreeRiskAssessment:madrid-mirar-4521-20260923
+                    type: TreeRiskAssessment
+                    name: MIRAR Assessment - MINT-4521 (2026-09-23)
+                    description: Ordinary visual risk assessment under the Madrid MIRAR protocol following minor branch drop
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.707398
+                      - 40.415363
+                    areaServed: Centro
+                    dataProvider: ventanaverde.app
+                    source: https://ventanaverde.app
+                    dateObserved: '2026-09-23T10:15:00Z'
+                    assessmentMethodology: MIRAR
+                    operationalScenario: ordinary
+                    externalAssessmentId: VSM-4521-20260923
+                    internalAssessmentId: MINT-EV-982314
+                    inspectorName: Arborist Inspector 04
+                    redFlags:
+                      codominantIncludedBarkLoad: false
+                      activeDetachment: false
+                      rootPlateHeaving: false
+                      activeCrack: false
+                      deadBranchOver20cm: false
+                      weakBranchAngleOver25cm: false
+                      abnormalSwellingOrTumor: false
+                      fungiOrCanker: true
+                      sectionLossOver30Pct: true
+                    hasRedFlag: true
+                    redFlagCount: 2
+                    fungiOrCankerType: Ganoderma spp.
+                    residualWallRatio: 0.3
+                    ordinaryFactors:
+                      failureHistory: true
+                      defectivePruning: true
+                      inactiveDeepCracks: false
+                      deadOrDefectiveBranchOver15cm: false
+                      cutRootsOrRecentWorks: true
+                      newOrEvolvingLean: false
+                      crownDeclineOver30Pct: false
+                      siteOrAirspaceChange: true
+                      etiolation: false
+                      excessiveEndWeight: false
+                      buriedRootCollar: false
+                      windExposure: false
+                      multiStemUnion: false
+                      saturatedSoil: false
+                      shallowSoil: false
+                      poorBranchAngles: true
+                    ordinaryFactorCount: 5
+                    targetExclusionPossible: false
+                    targetOccupancy: frequent
+                    windExposureLevel: partiallyProtected
+                    riskScore: 10
+                    attentionLevel: 4
+                    operationalDecision: Advanced evaluation (sonic tomography and resistograph) and 25% crown reduction
+                    technicalJustification: Basal cavity with Ganoderma spp. fruiting bodies and estimated section loss above 30 percent (t/R <= 0.30) triggers Level 4 advanced evaluation.
+                    traceability: Follow-up tomography scheduled and photographic dossier uploaded to municipal system
+                    status: approved
+                    attachments:
+                    - category: base
+                      url: https://ventanaverde.app/media/assessments/4521/base-ganoderma.jpg
+                      description: Basal cavity with Ganoderma spp. fruiting bodies at 50 cm height
+                    - category: general
+                      url: https://ventanaverde.app/media/assessments/4521/general-view.jpg
+                      description: Full specimen view and pedestrian target zone on Calle Mayor
+                    assessesTree: urn:ngsi-ld:UrbanTree:madrid-mint-4521
+                    refWeatherObserved: urn:ngsi-ld:WeatherObserved:madrid-vaguada-s2120
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ParksAndGardens/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:TreeRiskAssessment:madrid-mirar-4521-20260923
+                    type: TreeRiskAssessment
+                    name:
+                      type: Property
+                      value: MIRAR Assessment - MINT-4521 (2026-09-23)
+                    description:
+                      type: Property
+                      value: Ordinary visual risk assessment under the Madrid MIRAR protocol following minor branch drop
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.707398
+                        - 40.415363
+                    areaServed:
+                      type: Property
+                      value: Centro
+                    dataProvider:
+                      type: Property
+                      value: ventanaverde.app
+                    source:
+                      type: Property
+                      value: https://ventanaverde.app
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2026-09-23T10:15:00Z'
+                    assessmentMethodology:
+                      type: Property
+                      value: MIRAR
+                    operationalScenario:
+                      type: Property
+                      value: ordinary
+                    externalAssessmentId:
+                      type: Property
+                      value: VSM-4521-20260923
+                    internalAssessmentId:
+                      type: Property
+                      value: MINT-EV-982314
+                    inspectorName:
+                      type: Property
+                      value: Arborist Inspector 04
+                    redFlags:
+                      type: Property
+                      value:
+                        codominantIncludedBarkLoad: false
+                        activeDetachment: false
+                        rootPlateHeaving: false
+                        activeCrack: false
+                        deadBranchOver20cm: false
+                        weakBranchAngleOver25cm: false
+                        abnormalSwellingOrTumor: false
+                        fungiOrCanker: true
+                        sectionLossOver30Pct: true
+                    hasRedFlag:
+                      type: Property
+                      value: true
+                    redFlagCount:
+                      type: Property
+                      value: 2
+                      unitCode: C62
+                    fungiOrCankerType:
+                      type: Property
+                      value: Ganoderma spp.
+                    residualWallRatio:
+                      type: Property
+                      value: 0.3
+                      unitCode: C62
+                      observedAt: '2026-09-23T10:15:00Z'
+                    ordinaryFactors:
+                      type: Property
+                      value:
+                        failureHistory: true
+                        defectivePruning: true
+                        inactiveDeepCracks: false
+                        deadOrDefectiveBranchOver15cm: false
+                        cutRootsOrRecentWorks: true
+                        newOrEvolvingLean: false
+                        crownDeclineOver30Pct: false
+                        siteOrAirspaceChange: true
+                        etiolation: false
+                        excessiveEndWeight: false
+                        buriedRootCollar: false
+                        windExposure: false
+                        multiStemUnion: false
+                        saturatedSoil: false
+                        shallowSoil: false
+                        poorBranchAngles: true
+                    ordinaryFactorCount:
+                      type: Property
+                      value: 5
+                      unitCode: C62
+                    targetExclusionPossible:
+                      type: Property
+                      value: false
+                    targetOccupancy:
+                      type: Property
+                      value: frequent
+                    windExposureLevel:
+                      type: Property
+                      value: partiallyProtected
+                    riskScore:
+                      type: Property
+                      value: 10
+                      unitCode: C62
+                    attentionLevel:
+                      type: Property
+                      value: 4
+                      unitCode: C62
+                    operationalDecision:
+                      type: Property
+                      value: Advanced evaluation (sonic tomography and resistograph) and 25% crown reduction
+                    technicalJustification:
+                      type: Property
+                      value: Basal cavity with Ganoderma spp. fruiting bodies and estimated section loss above 30 percent (t/R <= 0.30) triggers Level 4 advanced evaluation.
+                    traceability:
+                      type: Property
+                      value: Follow-up tomography scheduled and photographic dossier uploaded to municipal system
+                    status:
+                      type: Property
+                      value: approved
+                    attachments:
+                      type: Property
+                      value:
+                      - category: base
+                        url: https://ventanaverde.app/media/assessments/4521/base-ganoderma.jpg
+                        description: Basal cavity with Ganoderma spp. fruiting bodies at 50 cm height
+                      - category: general
+                        url: https://ventanaverde.app/media/assessments/4521/general-view.jpg
+                        description: Full specimen view and pedestrian target zone on Calle Mayor
+                    assessesTree:
+                      type: Relationship
+                      object: urn:ngsi-ld:UrbanTree:madrid-mint-4521
+                    refWeatherObserved:
+                      type: Relationship
+                      object: urn:ngsi-ld:WeatherObserved:madrid-vaguada-s2120
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ParksAndGardens/master/context.jsonld
+components:
+  schemas:
+    TreeRiskAssessment:
+      $ref: https://smart-data-models.github.io/dataModel.ParksAndGardens/TreeRiskAssessment/model.yaml#/TreeRiskAssessment
