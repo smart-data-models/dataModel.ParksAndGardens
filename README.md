@@ -24,3 +24,9 @@ The following entity types are available:
 You can raise an [issue](https://github.com/smart-data-models/dataModel.ParksAndGardens/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.ParksAndGardens/pulls) on existing data models
 
 New entities pending to be defined `WateringPoint` . To model watering points and how they could be controlled by means of IoT. `GreenSpaceOperation` . To model operations to be done on green spaces in a city. Operations can be watering, fertilization, pesticide drop, etc.
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
